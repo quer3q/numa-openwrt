@@ -1,0 +1,28 @@
+#!/bin/sh /etc/rc.common
+
+USE_PROCD=1
+START=19
+STOP=89
+
+PROG=/usr/bin/numa
+CONF=/etc/numa/numa.toml
+# Same as data_dir in numa.toml.
+DATA=/etc/numa/data
+
+start_service() {
+	mkdir -p "$DATA"
+	chown numa:numa "$DATA"
+	# numa.toml may hold api_token.
+	chgrp numa "$CONF" && chmod 0640 "$CONF"
+
+	procd_open_instance
+	# the wrapper waits for WAN at boot (S19 runs before lo is up), then execs $PROG
+	procd_set_param command /usr/libexec/numa/numa -c "$CONF"
+	# no logs: numa only logs to stderr, and procd drops stderr unless told otherwise
+	procd_set_param env RUST_LOG=off
+	procd_set_param file "$CONF"
+	procd_set_param user numa
+	procd_set_param group numa
+	procd_set_param respawn
+	procd_close_instance
+}

@@ -1,0 +1,98 @@
+/* numa LuCI page: light cobalt scheme, dark when LuCI html[data-darkmode] says so; themes without the flag follow the browser. */
+.numa-ui { --bg: #eef3fb; --surface: #fafcff; --surface-2: #e4ebf6; --line: #c9d4e5; --ink: #0e1626; --ink-2: #2e3a4f; --muted: #4f5b70; --accent: #1c56c4; --accent-soft: #d4e2fb; --focus: #1f5fd8; --danger: #ac3031; --danger-bg: #ffe4e1; --warn: #8a5600; --ok: #246e3a; --ok-bg: #dcf2df; --syn-key: #1c56c4; --syn-str: #246e3a; --syn-num: #8a5600; --syn-sec: #6a3fc6; --syn-com: #4f586c; color-scheme: light; }
+html[data-darkmode="true"] .numa-ui { --bg: #0a0f1a; --surface: #111827; --surface-2: #1a2232; --line: #2c3647; --ink: #e8edf5; --ink-2: #c3cbd8; --muted: #95a0b2; --accent: #6ea8ff; --accent-soft: #0f2a52; --focus: #8dbcff; --danger: #ed756e; --danger-bg: #3f1917; --warn: #f0ba59; --ok: #76cf8a; --ok-bg: #122d19; --syn-key: #8dbcff; --syn-str: #76cf8a; --syn-num: #f0ba59; --syn-sec: #c9b4ff; --syn-com: #929db0; color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-darkmode]) .numa-ui { --bg: #0a0f1a; --surface: #111827; --surface-2: #1a2232; --line: #2c3647; --ink: #e8edf5; --ink-2: #c3cbd8; --muted: #95a0b2; --accent: #6ea8ff; --accent-soft: #0f2a52; --focus: #8dbcff; --danger: #ed756e; --danger-bg: #3f1917; --warn: #f0ba59; --ok: #76cf8a; --ok-bg: #122d19; --syn-key: #8dbcff; --syn-str: #76cf8a; --syn-num: #f0ba59; --syn-sec: #c9b4ff; --syn-com: #929db0; color-scheme: dark; }
+}
+
+.numa-ui {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --radius-sm: 6px; --radius: 10px; --radius-lg: 16px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --dur: 180ms;
+  --control: var(--surface); --control-hover: var(--surface-2);
+  display: flow-root; box-sizing: border-box; margin: var(--space-4) 0; padding: var(--space-5) var(--space-5) var(--space-1); border-radius: var(--radius-lg);
+  background: var(--bg); color: var(--ink); font: 400 15px/1.45 var(--font-sans); text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.numa-ui *, .numa-ui *::before, .numa-ui *::after { box-sizing: border-box; }
+.numa-ui :focus { outline: none; }
+.numa-ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.numa-ui [hidden] { display: none !important; }
+.numa-ui a { color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.numa-ui a:hover { color: var(--accent); }
+.numa-ui h3, .numa-ui p, .numa-ui dl, .numa-ui dd, .numa-ui pre { margin: 0; padding: 0; border: 0; }
+.numa-ui code { font-family: var(--font-mono); font-size: 0.93em; background: none; color: inherit; padding: 0; }
+.numa-ui .muted { color: var(--muted); }
+.numa-ui a.dash { color: var(--accent); text-decoration: none; font-family: var(--font-mono); font-size: 0.93em; }
+.numa-ui a.dash:hover, .numa-ui a.dash:focus-visible { text-decoration: underline; }
+.numa-ui .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* buttons: filled, no border; inside a group the fill steps up */
+.numa-ui .group { --control: var(--surface-2); --control-hover: var(--line); }
+.numa-ui button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: 36px; min-height: 0; margin: 0; padding: 0 var(--space-4); border-radius: var(--radius);
+  border: 1px solid transparent; background: var(--control); color: var(--ink); box-shadow: none; text-shadow: none;
+  font: 500 1em/1 var(--font-sans); white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);
+}
+.numa-ui button:hover { background: var(--control-hover); color: var(--ink); }
+.numa-ui button:active { transform: translateY(1px); }
+.numa-ui button.primary { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.numa-ui button.danger { background: var(--danger-bg); color: var(--danger); }
+.numa-ui button.primary:hover, .numa-ui button.danger:hover { opacity: 0.85; }
+.numa-ui button:disabled { background: var(--surface-2); color: var(--muted); cursor: not-allowed; transform: none; opacity: 1; }
+.numa-ui button[aria-busy="true"] { cursor: progress; }
+.numa-ui .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+.numa-ui .group { margin: 0 0 var(--space-5); padding: 0 var(--space-5); border-radius: var(--radius-lg); background: var(--surface); }
+.numa-ui .group > h3 { margin: 0 calc(-1 * var(--space-5)); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--line); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--surface-2); color: var(--accent); text-align: center; font: 600 1em/1.3 var(--font-sans); }
+
+/* status: stat blocks split by inset separators */
+.numa-ui .status { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4) var(--space-5); padding: var(--space-4) 0; }
+.numa-ui .stats { display: flex; flex-wrap: wrap; align-items: stretch; row-gap: var(--space-3); }
+.numa-ui .stats > div { display: grid; align-content: start; gap: 2px; padding: 0 var(--space-5); }
+.numa-ui .stats > div:first-child { padding-left: 0; align-content: center; }
+.numa-ui .stats > div + div { border-left: 1px solid var(--line); }
+.numa-ui .stats dt { font-size: 0.93em; color: var(--muted); font-weight: 500; }
+.numa-ui .stats dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.numa-ui .pill { display: inline-flex; align-items: center; height: 26px; padding: 0 var(--space-3); border-radius: var(--radius-sm); font-weight: 600; background: var(--ok-bg); color: var(--ok); }
+.numa-ui .pill.off { background: var(--danger-bg); color: var(--danger); }
+.numa-ui .pill.wait { background: var(--surface-2); color: var(--muted); }
+
+/* config editor: highlighted text under a transparent textarea, both in one grid cell, so they scroll together */
+.numa-ui .ed-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-4) 0 var(--space-3); }
+.numa-ui .ed-head p { color: var(--muted); }
+.numa-ui .editor { display: grid; grid-template-columns: auto minmax(0, 1fr); border: 1px solid var(--muted); border-radius: var(--radius); background: var(--surface-2); font: 400 13.5px/1.6 var(--font-mono); font-variant-numeric: tabular-nums slashed-zero; }
+.numa-ui .gutter { padding: var(--space-3) var(--space-2) var(--space-3) var(--space-3); border-right: 1px solid var(--line); color: var(--muted); text-align: right; user-select: none; white-space: pre; font: inherit; background: none; }
+.numa-ui .code { display: grid; grid-template-columns: minmax(100%, max-content); overflow-x: auto; min-width: 0; }
+.numa-ui .code > pre, .numa-ui .code > textarea { grid-area: 1 / 1; margin: 0; padding: var(--space-3) var(--space-4); border: 0; border-radius: 0; font: inherit; letter-spacing: 0; tab-size: 4; white-space: pre; overflow: hidden; background: none; box-shadow: none; }
+.numa-ui .code > pre { pointer-events: none; color: var(--ink); }
+.numa-ui .code > textarea { display: block; width: 100%; height: 100%; min-height: 0; max-width: none; resize: none; color: transparent; caret-color: var(--ink); -webkit-text-fill-color: transparent; }
+.numa-ui .code > textarea:focus-visible { outline-offset: -2px; }
+.numa-ui .code > textarea::selection { background: var(--accent-soft); }
+.numa-ui .t-com { color: var(--syn-com); }
+.numa-ui .t-sec { color: var(--syn-sec); font-weight: 600; }
+.numa-ui .t-key { color: var(--syn-key); }
+.numa-ui .t-str { color: var(--syn-str); }
+.numa-ui .t-num { color: var(--syn-num); }
+.numa-ui .t-err { text-decoration: underline wavy var(--danger); }
+.numa-ui .ed-foot { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-4) 0 var(--space-5); }
+.numa-ui .msgs { flex: 1 1 20em; min-width: 0; padding-top: var(--space-2); }
+.numa-ui .msg { color: var(--muted); }
+.numa-ui .msg.bad { color: var(--danger); }
+.numa-ui pre.why { margin-top: var(--space-2); padding: var(--space-3); border-radius: var(--radius-sm); background: var(--danger-bg); color: var(--danger); font: 400 13px/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.numa-ui .msg.good { color: var(--ok); }
+.numa-ui .msg.dirty { color: var(--warn); }
+
+@media (max-width: 60em) {
+  .numa-ui { padding: var(--space-4) var(--space-4) var(--space-1); }
+  .numa-ui .group { padding: 0 var(--space-4); }
+  .numa-ui .group > h3 { margin: 0 calc(-1 * var(--space-4)); }
+  .numa-ui .stats > div { padding: 0 var(--space-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .numa-ui *, .numa-ui *::before, .numa-ui *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

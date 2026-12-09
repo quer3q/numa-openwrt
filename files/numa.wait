@@ -1,0 +1,8 @@
+#!/bin/sh
+# Installed as /usr/libexec/numa/numa: procd starts numa through it, so syslog keeps the numa tag.
+# At boot S19 runs before netifd brings up lo and WAN: wait up to 30 s for a default route,
+# so binding 127.0.0.1 and the first DoH queries do not fail. Later restarts (a LuCI Save) never wait.
+i=0
+[ "$(cut -d. -f1 /proc/uptime)" -lt 120 ] &&
+	while [ $i -lt 30 ] && [ -z "$(ip -4 route show default)" ]; do sleep 1; i=$((i+1)); done
+exec /usr/bin/numa "$@"

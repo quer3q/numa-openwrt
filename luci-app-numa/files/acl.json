@@ -1,0 +1,15 @@
+{
+	"luci-app-numa": {
+		"description": "Grant access to numa",
+		"read": {
+			"ubus": {
+				"numa": [ "status" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"numa": [ "config", "service", "save" ]
+			}
+		}
+	}
+}

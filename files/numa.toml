@@ -1,0 +1,27 @@
+# Default numa config for OpenWrt: dnsmasq stays on port 53 and forwards to numa.
+# Point dnsmasq at it: uci add_list dhcp.@dnsmasq[0].server='127.0.0.1#5353'; uci set dhcp.@dnsmasq[0].noresolv=1
+# All options: https://github.com/razvandimescu/numa/blob/main/numa.toml
+
+[server]
+bind_addr = "127.0.0.1:5353"
+api_bind_addr = "127.0.0.1"   # dashboard and /stats; a LAN address needs api_token
+api_port = 5380
+data_dir = "/etc/numa/data"   # kept on flash: blocklist cache survives reboots and sysupgrade
+
+[upstream]
+mode = "forward"
+address = ["https://8.8.8.8/dns-query", "https://8.8.4.4/dns-query"]   # DoH
+fallback = ["https://1.1.1.1/dns-query", "https://1.0.0.1/dns-query"]
+
+[blocking]
+enabled = true
+
+# Off: .numa proxy (80/443 belong to LuCI), DoT listener, mobile API.
+[proxy]
+enabled = false
+
+[dot]
+enabled = false
+
+[mobile]
+enabled = false

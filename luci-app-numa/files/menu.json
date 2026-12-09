@@ -1,0 +1,12 @@
+{
+	"admin/services/numa": {
+		"title": "Numa",
+		"action": {
+			"type": "view",
+			"path": "numa"
+		},
+		"depends": {
+			"acl": [ "luci-app-numa" ]
+		}
+	}
+}
