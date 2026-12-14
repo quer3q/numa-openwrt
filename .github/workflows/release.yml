@@ -80,6 +80,7 @@ jobs:
                 exit 0
               fi
               git checkout -B main FETCH_HEAD
+              sed -i -e "s/^PKG_VERSION=.*/PKG_VERSION=$upstream/" -e 's/^PKG_RELEASE=.*/PKG_RELEASE=1/' "$file"
               for a in aarch64 armv6 x86_64; do
                 asset="numa-linux-$a.tar.gz"
                 digest=$(jq -er --arg asset "$asset" '.assets[] | select(.name == $asset) | .digest' <<< "$release")
