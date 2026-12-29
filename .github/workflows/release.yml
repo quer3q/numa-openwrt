@@ -3,7 +3,7 @@ name: Release
 on:
   schedule:
     - cron: '17 4 * * *'
-  # Manual: release a newer upstream version, else main's current version if its tag is new.
+  # Manual: release a newer upstream version, else main's current version if it has no release.
   workflow_dispatch:
   push:
     tags: ["v*"]
@@ -62,8 +62,8 @@ jobs:
               [ "$GITHUB_REF" = refs/heads/main ] && [ "$ref" = "$(git rev-parse FETCH_HEAD)" ] \
                 || { echo "::error::manual runs release from the head of main only"; exit 1; }
             fi
-            # An existing tag is never rebuilt or overwritten. (An API error reads as "absent";
-            # the non-force push then fails instead.)
+            # A tag is never moved and a published release is never overwritten.
+            # (An API error reads as "absent"; the non-force push then fails instead.)
             tag_exists() { gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$1" >/dev/null 2>&1; }
             release=$(gh api repos/razvandimescu/numa/releases/latest)
             upstream_tag=$(jq -er '.tag_name' <<< "$release")
@@ -99,17 +99,22 @@ jobs:
               git -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' \
                 push --atomic origin HEAD:refs/heads/main "refs/tags/$ref"
               publish=true
-            elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-              # A manual release tags main's current version (first release, PKG_RELEASE bump).
-              if tag_exists "v$version"; then
-                echo "::notice::v$version already exists: nothing to release (bump PKG_RELEASE in build.sh for a new one)"
+            elif tag_exists "v$version"; then
+              # A tag with no release: its build or publish failed. Build the same tag again.
+              if gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$version" >/dev/null 2>"$RUNNER_TEMP/err"; then
+                echo "::notice::v$version is already released (bump PKG_RELEASE in build.sh for a new one)"
               else
+                grep -q 'HTTP 404' "$RUNNER_TEMP/err" || { cat "$RUNNER_TEMP/err"; exit 1; }
                 ref="v$version"
-                git tag -a "$ref" -m "numa $version"
-                git -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' \
-                  push origin "refs/tags/$ref"
                 publish=true
               fi
+            elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              # A manual release tags main's current version (first release, PKG_RELEASE bump).
+              ref="v$version"
+              git tag -a "$ref" -m "numa $version"
+              git -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' \
+                push origin "refs/tags/$ref"
+              publish=true
             fi
           fi
           printf 'version=%s\nref=%s\npublish=%s\n' "$version" "$ref" "$publish" >> "$GITHUB_OUTPUT"

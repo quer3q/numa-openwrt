@@ -27,12 +27,20 @@ esac
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-wget -qO "$work/src.tar.gz" \
+# BusyBox wget has no retry option.
+fetch() {
+	for i in 1 2 3 4 5; do
+		wget -qO "$1" "$2" && return
+		sleep $((i * 2))
+	done
+	return 1
+}
+fetch "$work/src.tar.gz" \
 	"https://github.com/razvandimescu/numa/releases/download/v$PKG_VERSION/numa-linux-$a.tar.gz"
 echo "$hash  $work/src.tar.gz" | sha256sum -c -
 tar -xzf "$work/src.tar.gz" -C "$work" numa
 # The tarball has no license; MIT requires shipping the notice.
-wget -qO "$work/LICENSE" "https://raw.githubusercontent.com/razvandimescu/numa/v$PKG_VERSION/LICENSE"
+fetch "$work/LICENSE" "https://raw.githubusercontent.com/razvandimescu/numa/v$PKG_VERSION/LICENSE"
 grep -q 'Permission is hereby granted' "$work/LICENSE"
 r=$work/root
 

@@ -8,7 +8,7 @@ Signed OpenWrt apk feed for upstream numa and its LuCI page. README.md has insta
 - `files/`: `numa.toml` (default config: listens on 127.0.0.1:5353 for dnsmasq), `numa.init` (procd, user `numa`, `RUST_LOG=off`), `numa.wait` (waits for a default route at boot, then execs numa).
 - `luci-app-numa/`: the noarch LuCI page. `build.sh` packs `files/` as they are (rpcd ucode object `numa`, the view, css, ACL and menu) and takes its version from the top `build.sh`, so one release carries both packages.
 - `docs/`: the two screenshots the README shows. No other files.
-- `.github/workflows/release.yml`: `check` (daily upstream check, bumps the `PKG_` lines in build.sh, pushes main + tag; a manual run with no upstream update tags main's current version; an existing tag means do nothing, never overwrite) → `build` (build.sh per arch and the LuCI package in Alpine, signs `packages-<arch>.adb`, installs both on stock `openwrt/rootfs` for `TEST_ARCHES`) → `publish` (GitHub release, Latest).
+- `.github/workflows/release.yml`: `check` (daily upstream check, bumps the `PKG_` lines in build.sh, pushes main + tag; a manual run with no upstream update tags main's current version; a tag with a release means do nothing, a tag without a release is built again, nothing is ever overwritten) → `build` (build.sh per arch and the LuCI package in Alpine, signs `packages-<arch>.adb`, installs both on stock `openwrt/rootfs` for `TEST_ARCHES`) → `publish` (GitHub release, Latest).
 
 ## Rules
 
